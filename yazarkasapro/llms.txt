@@ -1,0 +1,40 @@
+# YazarkasaPro
+
+> YazarkasaPro, bakkal ve küçük marketler için telefonda çalışan barkodlu satış, veresiye defteri ve stok takibi uygulamasıdır. Yazarkasa cihazı, ayrı barkod okuyucu ya da kurulum gerektirmez; telefonun kamerası barkod okur. İnternet kesilse de satışa devam edilir. Karaca Studios (Giresun, Türkiye) tarafından geliştirilir.
+
+Kısa özet (English): YazarkasaPro is an Android point-of-sale and customer-credit ledger app for small Turkish grocery shops and mini-markets. It scans barcodes with the phone camera, tracks credit sales ("veresiye"), stock and daily profit, and keeps working offline. It is not a certified fiscal cash register (ÖKC).
+
+## Ne işe yarar
+
+- Telefondan yazarkasa gibi satış: barkodu kamerayla okut, sepete ekle, nakit / kart / veresiye ile bitir.
+- Veresiye defteri: müşteri bazında borç, tahsilat ve hareket geçmişi.
+- Stok takibi: satışla birlikte stok düşer, azalan ve biten ürünler uyarılır.
+- Günlük kazanç: ciro, kâr ve tahsilat özeti.
+- Sesli hızlı işlem: "Ahmet'e 50 lira veresiye yaz" gibi komutlar.
+- Fiş yazdırma: Bluetooth fiş yazıcı ile (isteğe bağlı).
+- İnternetsiz çalışma: ürünler ve müşteriler telefonda şifreli saklanır; internetsizken yapılan satış, veresiye ve tahsilat kuyruğa alınır, bağlantı gelince sunucuya gönderilir.
+- Birden fazla cihazda aynı hesap: bir cihazdaki değişiklik diğerinde görünür.
+- Binlerce hazır ürün adı ve sınıf ile barkoddan ürün tanıma.
+
+## Kimin için
+
+- Bakkallar, küçük marketler, şarküteri ve manavlar; ayrı kasa cihazı almadan satış ve veresiye takibi yapmak isteyen esnaf.
+
+## Önemli bilgiler
+
+- Platform: Android (Google Play'de yakında).
+- Deneme: 30 gün ücretsiz, kart bilgisi istenmez. Fiyat için iletişime geçilir.
+- Mali onaylı yazarkasa (ÖKC) yerine geçmez. Satış, stok ve veresiye takibini kolaylaştırır; yasal fiş ya da fatura yükümlülüğü olan işletmeler bunu ayrıca yerine getirmelidir.
+- Veriler işletmeye aittir, işletme bazında izole saklanır, reklam ya da üçüncü taraf takibi yoktur. Hesap ve tüm veriler uygulamadan kalıcı olarak silinebilir.
+
+## Bağlantılar
+
+- [Ana sayfa](https://karacastudios.com/yazarkasapro/): ürün tanıtımı ve sık sorulan sorular
+- [Gizlilik politikası](https://yazarkasapro.karacastudios.com/privacy-policy.html)
+- [Hesap silme](https://yazarkasapro.karacastudios.com/delete-account.html)
+- [Karaca Studios](https://karacastudios.com): geliştirici
+
+## İletişim
+
+- Telefon / WhatsApp: 0555 053 71 25
+- E-posta: onurkrc25@gmail.com

@@ -1,0 +1,15 @@
+# Karaca Studios
+
+> Karaca Studios, Giresun'da kurulmuş bir yazılım stüdyosudur. Mobil uygulama, web ve yapay zeka destekli çözümler geliştirir.
+
+## Projeler
+
+- [YazarkasaPro](https://karacastudios.com/yazarkasapro/): Bakkal ve küçük marketler için telefondan yazarkasa gibi satış, veresiye defteri ve stok takibi uygulaması. Yazarkasa cihazı gerektirmez, internet kesilse de çalışır. Ayrıntılı özet: [llms.txt](https://karacastudios.com/yazarkasapro/llms.txt)
+- Giresun Altın ve Yerel Altın: Güncel altın fiyatlarını takip eden mobil uygulamalar (Google Play).
+- Xaura Asistan: Xaura Global için yapay zeka destekli ürün asistanı demosu.
+
+## İletişim
+
+- E-posta: onurkrc25@gmail.com
+- Telefon / WhatsApp: 0555 053 71 25
+- [Gizlilik politikası](https://karacastudios.com/gizlilik-politikasi.html)
