@@ -34,6 +34,13 @@ Kısa özet (English): YazarkasaPro is an Android point-of-sale and customer-cre
 - [Hesap silme](https://yazarkasapro.karacastudios.com/delete-account.html)
 - [Karaca Studios](https://karacastudios.com): geliştirici
 
+## Rehberler
+
+- [Bakkal için veresiye defteri programı](https://karacastudios.com/yazarkasapro/veresiye-defteri-programi/): Bakkal ve mahalle marketi için veresiye defteri programı: kimin ne kadar borcu var, tahsilat nasıl düşer, kâğıt defterden telefona nasıl geçilir.
+- [Yazarkasa cihazı olmadan satış takibi](https://karacastudios.com/yazarkasapro/yazarkasa-olmadan-satis-takibi/): Telefonla satış, stok ve veresiye takibi yapmak ile mali onaylı yazarkasa kullanmak arasındaki fark.
+- [Telefondan barkod okuyucu](https://karacastudios.com/yazarkasapro/telefondan-barkod-okuyucu/): Telefon kamerası barkod okuyucu yerine geçer mi? Hangi işletmelere yeter, hangi durumda el tipi okuyucu daha iyi, okumayı hızlandıran pratik ipuçları.
+- [İnternetsiz çalışan market programı](https://karacastudios.com/yazarkasapro/internetsiz-calisan-market-programi/): İnternet kesilse de satışa devam etmek mümkün mü? Çevrimdışı çalışan market programı nasıl çalışır, işlemler sonra nasıl gönderilir, seçerken hangi sorulara bakılmalı.
+
 ## İletişim
 
 - Telefon / WhatsApp: 0555 053 71 25
