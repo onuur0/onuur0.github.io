@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geliştirici Modu | Karaca Studios</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="apple-touch-icon" href="../favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=JetBrains+Mono:ital,wght@0,400;0,600;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#1c1a17;--bg2:#23201c;--bg3:#141210;--line:#35302a;--txt:#e6e0d4;--dim:#8a8274;--hover:#2c2823;
+  --gold:#c5a059;--cream:#f4f1ea;--terra:#c86a4b;--green:#9cb37a;--blue:#8fa7bf;
+  --font:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+  --title:'Cinzel','Times New Roman',serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--bg3);color:var(--txt);font-family:var(--font);font-size:14px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:var(--gold);text-decoration:none}
+
+/* boot */
+#boot{position:fixed;inset:0;background:var(--bg3);z-index:50;display:flex;flex-direction:column;justify-content:center;padding:24px;gap:7px;font-size:12.5px;line-height:1.45;overflow:hidden;cursor:pointer}
+#boot .t{color:var(--gold)}
+#boot .skip{position:absolute;bottom:28px;left:0;right:0;text-align:center;color:var(--dim);font-size:12px}
+#boot.hide{opacity:0;pointer-events:none;transition:opacity .35s}
+
+/* layout */
+#app{height:100%;height:100dvh;display:flex;flex-direction:column}
+header{height:48px;flex:none;display:flex;align-items:center;gap:12px;padding:0 14px;background:var(--bg3);border-bottom:1px solid var(--line)}
+header .ttl{flex:1;text-align:center;color:var(--dim);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header .exit{color:var(--dim);font-size:12px;border:1px solid var(--line);padding:4px 8px;border-radius:6px}
+header .exit:hover{color:var(--gold);border-color:var(--gold)}
+.burger{width:22px;display:flex;flex-direction:column;gap:4px}.burger i{height:2px;background:var(--txt);border-radius:2px}
+#main{flex:1;display:flex;min-height:0;position:relative}
+
+/* explorer */
+#explorer{width:250px;flex:none;background:var(--bg2);border-right:1px solid var(--line);overflow:auto;padding:10px 0;font-size:13px}
+#explorer h4{font-size:11px;letter-spacing:.12em;color:var(--dim);padding:4px 16px 10px;font-weight:600}
+.node{display:flex;align-items:center;gap:8px;padding:6px 16px;width:100%;text-align:left;white-space:nowrap}
+.node:hover,.node.on{background:var(--hover)}.node.on{box-shadow:inset 2px 0 var(--gold)}
+.node .ic{width:16px;text-align:center;font-size:12px}
+.folder{color:var(--txt)} .child{padding-left:34px}
+@media(min-width:821px){.burger{visibility:hidden}}
+@media(max-width:820px){
+  #explorer{position:absolute;inset:0 auto 0 0;z-index:20;transform:translateX(-100%);transition:transform .25s}
+  #explorer.open{transform:none;box-shadow:8px 0 30px #0008}
+  #scrim{position:absolute;inset:0;background:#0007;z-index:15;display:none}#scrim.on{display:block}
+}
+
+/* editor */
+#editor{flex:1;display:flex;flex-direction:column;min-width:0;background:var(--bg)}
+#tabs{display:flex;overflow-x:auto;background:var(--bg3);border-bottom:1px solid var(--line);flex:none;scrollbar-width:none}
+.tab{display:flex;align-items:center;gap:8px;padding:10px 12px 10px 14px;border-right:1px solid var(--line);color:var(--dim);font-size:13px;white-space:nowrap;cursor:pointer}
+.tab.on{background:var(--bg);color:var(--txt);box-shadow:inset 0 2px var(--gold)}
+.tab .x{opacity:.6;padding:0 2px}
+#view{flex:1;overflow:auto;padding:18px 18px 40px}
+#view>*{max-width:760px}
+.crumb{color:var(--dim);font-size:13px;margin-bottom:22px}.crumb b{color:var(--gold);font-weight:400}
+h1.c{font-size:26px;font-weight:800;margin-bottom:8px;color:var(--cream)}h1.c span{color:var(--dim);font-weight:400;margin-right:10px}
+.sub{font-style:italic;color:#a89f8f;line-height:1.6;margin-bottom:24px}
+p.body{line-height:1.75;margin-bottom:14px;color:#c9c1b1}
+.card{display:flex;gap:14px;align-items:center;border:1px solid var(--line);background:var(--bg2);border-radius:12px;padding:16px;margin:0 0 12px;color:var(--txt);transition:border-color .2s}
+.card:hover{border-color:var(--gold)}
+.card .ic{font-size:20px;width:26px;text-align:center}
+.card b{display:block;font-size:15px;margin-bottom:4px}.card small{color:var(--gold);font-size:13px}
+.brace{color:var(--gold);font-size:20px;margin:6px 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 20px}
+.chip{border:1px solid var(--line);padding:5px 10px;border-radius:999px;font-size:12px;color:var(--blue)}
+.kv{line-height:2;font-size:13.5px;overflow-wrap:anywhere}.kv .k{color:var(--terra)}.kv .s{color:var(--green)}.kv .n{color:var(--gold)}
+.status{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:4px 10px;border-radius:6px;background:var(--hover);margin-bottom:18px}
+.status i{width:7px;height:7px;border-radius:50%}
+
+/* home */
+.home{display:flex;flex-direction:column;align-items:center;text-align:center;margin:0 auto;padding-top:8px}
+.logo{width:110px;height:110px;object-fit:contain;filter:drop-shadow(0 0 28px #c5a05955);margin-bottom:16px}
+.home h2{font-family:var(--title);font-size:26px;font-weight:600;letter-spacing:.18em;color:var(--cream);margin-bottom:10px}
+.home .role{color:var(--gold);margin-bottom:12px}
+.home code{font-family:var(--font);font-size:13.5px;margin-bottom:28px}
+.menu{width:100%;max-width:420px;display:flex;flex-direction:column;gap:12px}
+.menu .card{margin:0;text-align:left;width:100%}
+
+/* panel */
+#panel{flex:none;background:var(--bg3);border-top:1px solid var(--line);display:flex;flex-direction:column}
+#ptabs{display:flex;align-items:center;gap:18px;padding:0 14px;height:40px;font-size:12px;letter-spacing:.08em;color:var(--dim)}
+#ptabs button{height:100%;border-bottom:2px solid transparent}
+#ptabs button.on{color:var(--txt);border-color:var(--gold)}
+.badge{display:inline-grid;place-items:center;min-width:18px;height:18px;border-radius:9px;background:#3a3020;color:var(--gold);font-size:11px;margin-left:6px}
+#ptoggle{margin-left:auto;font-size:14px;transition:transform .2s}
+#pbody{height:0;overflow:auto;transition:height .25s;font-size:13px;line-height:1.7}
+#panel.open #pbody{height:34vh}#panel.open #ptoggle{transform:rotate(180deg)}
+.pane{padding:8px 14px 14px;display:none}.pane.on{display:block}
+.ln{color:#b9ae99;white-space:pre-wrap;word-break:break-word}
+.prompt{display:flex;gap:6px;align-items:center}.prompt .p{color:var(--green);white-space:nowrap}
+#cmd{flex:1;background:none;border:0;outline:0;color:var(--txt);font:inherit;min-width:0}
+.prob{display:flex;gap:10px;padding:6px 0}.prob .w{color:var(--gold)}.prob .i{color:var(--blue)}
+.sum{display:flex;gap:16px;padding:4px 0 10px;border-bottom:1px solid var(--line);margin-bottom:6px}
+footer{height:26px;flex:none;display:flex;align-items:center;gap:16px;padding:0 12px;background:var(--gold);color:#1c1a17;font-size:11.5px;font-weight:600}
+footer .r{margin-left:auto}
+</style>
+</head>
+<body>
+<div id="boot"><div class="skip">dokun / tıkla → atla</div></div>
+
+<div id="app">
+  <header>
+    <button class="burger" id="burger" aria-label="Dosyalar"><i></i><i></i><i></i></button>
+    <div class="ttl">Karaca Studios — Geliştirici Modu</div>
+    <a class="exit" href="../">← site</a>
+  </header>
+  <div id="main">
+    <div id="scrim"></div>
+    <nav id="explorer"><h4>EXPLORER</h4><div id="tree"></div></nav>
+    <section id="editor">
+      <div id="tabs"></div>
+      <div id="view"></div>
+    </section>
+  </div>
+  <div id="panel">
+    <div id="ptabs">
+      <button data-p="term" class="on">TERMINAL</button>
+      <button data-p="out">OUTPUT</button>
+      <button data-p="prob">PROBLEMS<span class="badge" id="pcount"></span></button>
+      <button id="ptoggle" aria-label="Paneli aç/kapat">⌃</button>
+    </div>
+    <div id="pbody">
+      <div class="pane on" id="term"><div id="tlog"></div>
+        <div class="prompt"><span class="p">karaca:~$</span><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="help"></div></div>
+      <div class="pane" id="out"></div>
+      <div class="pane" id="prob"></div>
+    </div>
+  </div>
+  <footer><span>⎇ main*</span><span id="sfile">welcome</span><span class="r">UTF-8 · Karaca Studios</span></footer>
+</div>
+
+<script>
+/* ======= İÇERİK — burayı düzenle ======= */
+const SCORE_API = "https://oyun-api.karacastudios.com/api/meteor-scores/top";
+const LIVE = ["Yayında","var(--green)"], DEV = ["Geliştiriliyor","var(--gold)"], LAB = ["Lab","var(--blue)"];
+const FILES = {
+  "README.md": {icon:"ⓘ", color:"var(--gold)", type:"home"},
+  "hakkimda.md": {icon:"◉", color:"var(--blue)", type:"md", title:"Hakkımda",
+    sub:"Yazılım, donanım ve robotik.",
+    body:["Ben Onur. Karaca Studios'u kurdum; mobil uygulamalar, web servisleri ve kendi sunucumda çalışan backend'ler geliştiriyorum.",
+          "Bilgisayar mühendisliği okuyorum. Boş kalan zamanda robot yapıyorum (bkz. lab/tars).",
+          "Fikri alıp mağazaya kadar götürmeyi seviyorum: tasarım, kod, sunucu, yayın — hepsi tek elden."]},
+  "yetenekler.ts": {icon:"⚡", color:"var(--gold)", type:"skills", title:"Yetenekler",
+    groups:{mobil:["iOS","Android","Abonelik / IAP"],backend:["NestJS","FastAPI","WebSocket","Node.js"],altyapi:["Ubuntu VPS","pm2","nginx","Cloudflare"],donanim:["ESP32","Arduino","Robotik"]}},
+  "iletisim.json": {icon:"✉", color:"var(--green)", type:"contact", title:"İletişim",
+    sub:"Bir fikrin mi var? Yaz, konuşalım.",
+    links:[{ic:"✉",name:"İletişim formu",val:"karacastudios.com → İletişim",href:"../#iletisim",same:true},
+           {ic:"★",name:"Test kullanıcısı ol",val:"yeni uygulamaları ilk sen dene",href:"../#beta",same:true},
+           {ic:"⌥",name:"GitHub",val:"onuur0",href:"https://github.com/onuur0"}]},
+  "apps/giresun-altin.app": {icon:"◆", color:"var(--gold)", type:"app", title:"Giresun Altın",
+    status:LIVE, desc:"Giresun kuyumcuları ve serbest piyasa altın fiyatlarını anlık takip etme uygulaması.",
+    stack:["Android","Finans"], link:"https://play.google.com/store/apps/details?id=com.karacastudios.giresunaltin"},
+  "apps/yerel-altin.app": {icon:"◆", color:"var(--gold)", type:"app", title:"Yerel Altın",
+    status:LIVE, desc:"Canlı altın fiyatları. WebSocket ile anlık akış, il bazlı çarpanlarla yerel kuyumcu fiyatı.",
+    stack:["Mobil","WebSocket","Node.js","pm2"], link:"https://play.google.com/store/apps/details?id=com.karacastudios.yerelaltinn&hl=tr"},
+  "apps/yazarkasa-pro.ts": {icon:"▤", color:"var(--blue)", type:"app", title:"YazarkasaPro",
+    status:["Google Play'de yakında","var(--gold)"], desc:"Telefonu yazarkasaya çeviren uygulama: barkodlu satış, veresiye defteri ve stok takibi. İnternet kesilse de çalışır. Gerçek bir markette test edildi.",
+    stack:["Android","NestJS","Barkod","Offline-first"], link:"../yazarkasapro/"},
+  "apps/giresun-su.app": {icon:"≈", color:"var(--blue)", type:"app", title:"Giresun Su Cepte",
+    status:DEV, desc:"NFC özellikli su kartlarına bakiye yükleme ve işlem geçmişi takibi.",
+    stack:["Mobil","NFC"]},
+  "apps/erzurum-yoresel.web": {icon:"❖", color:"var(--terra)", type:"app", title:"Erzurum Yöresel",
+    status:LIVE, desc:"Erzurum'un yöresel lezzetlerini Türkiye'ye ulaştıran e-ticaret platformu.",
+    stack:["Web","E-ticaret"], link:"https://erzurumyoreselurunler.com.tr"},
+  "apps/kupahanem.web": {icon:"☕", color:"var(--terra)", type:"app", title:"Kupahanem",
+    status:DEV, desc:"Kişiye özel kupa tasarlayıp sipariş verilen e-ticaret sitesi.",
+    stack:["Web","E-ticaret","Three.js"], link:"../kupahanem/"},
+  "apps/xaura.py": {icon:"✦", color:"var(--green)", type:"app", title:"Xaura Asistan",
+    status:LIVE, desc:"Yapay zekâ destekli ürün asistanı; sitelere gömülebilen sohbet botu. FastAPI backend, nginx arkasında.",
+    stack:["Python","FastAPI","nginx"], link:"../xaura-demo/"},
+  "lab/tars.ino": {icon:"▮", color:"var(--blue)", type:"app", title:"TARS",
+    status:LAB, desc:"Interstellar'daki TARS'tan ilham alan robot. Aşama aşama inşa ediliyor. Mizah ayarı: %75.",
+    stack:["Robotik","Mikrodenetleyici","Servo"]},
+  "lab/wankel.py": {icon:"◐", color:"var(--blue)", type:"app", title:"WANKEL",
+    status:LAB, desc:"Tamamen yerelde çalışan kişisel yapay zekâ asistanı. Bulut yok, veri dışarı çıkmıyor.",
+    stack:["Python","Lokal LLM"]},
+  "oyun/gok-tasi.game": {icon:"▲", color:"var(--gold)", type:"app", title:"Gök Taşı Avcısı",
+    status:LIVE, desc:"Gemiyi hareket ettir, düşen gök taşlarını vur. Skorlar herkese açık (bkz. oyun/skorlar.json).",
+    stack:["Canvas","JavaScript","NestJS","PostgreSQL"], link:"../oyun/"},
+  "oyun/skorlar.json": {icon:"≡", color:"var(--green)", type:"scores", title:"Canlı Skor Tablosu"},
+};
+const BOOT = [
+  "Karaca kernel 6.6.6-ks (gece mesaisi sürümü)",
+  "BIOS: Gereksiz toplantılar atlandı.",
+  "CPU: 8 çekirdek algılandı — 7'si boşta, biri Chrome'da",
+  "Bellek: 16 GB RAM — VS Code eklentileri pay istiyor",
+  "Disk: /dev/fikirler bağlandı (%97 dolu, yarım projeler)",
+  "Ağ: VPS bağlantısı kuruldu — Cloudflare selam söylüyor",
+  "nginx: reverse proxy ayakta, 502 yok (şimdilik)",
+  "pm2: gold-api ............ online",
+  "pm2: yazarkasa-api ....... online",
+  "pm2: xaura ............... online",
+  "git: 3 commit 'son düzeltme', 1 commit 'gerçekten son düzeltme'",
+  "TARS: kalibrasyon tamam — dürüstlük %90, mizah %75",
+  "WANKEL: lokal model yükleniyor... GPU fanı kalkışa geçti",
+  "Çay demleniyor... ikinci bardak sıraya alındı",
+  "Modüller: hata_ayiklama, yaratici_kod, uykusuzluk_toleransi",
+  "Sistem hazır. Hoş geldin, gezgin."
+];
+const PROBLEMS = [
+  ["w","Uyarı: 14 sekme açık, hepsi \"lazım olur\" diye bekliyor."],
+  ["w","Uyarı: 'uyku.service' 3 gündür yanıt vermiyor."],
+  ["i","Bilgi: Yerel Altın canlı. Geliştirici yarı canlı."],
+  ["i","Bilgi: WANKEL hâlâ eğitimde, sabırlı olun."],
+  ["i","Bilgi: Geyik logosu yerinde. Karaca = karaca."],
+];
+/* ======================================= */
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let open=["README.md"], active="README.md";
+
+/* boot */
+(function(){
+  const b=$("#boot"); let seen=false;
+  try{seen=sessionStorage.getItem("ks_boot")}catch(e){}
+  if(seen){b.remove();return}
+  const done=()=>{document.removeEventListener("keydown",done);b.classList.add("hide");setTimeout(()=>b.remove(),400);try{sessionStorage.setItem("ks_boot","1")}catch(e){}};
+  b.addEventListener("click",done);
+  document.addEventListener("keydown",done);
+  let t=200;
+  BOOT.forEach(l=>{
+    t+=150+Math.random()*200+(/yükleniyor|demleniyor/.test(l)?300:0);
+    setTimeout(()=>{
+      const d=document.createElement("div");
+      d.innerHTML=`<span class="t">[ ${(t/1000).toFixed(6)}]</span> ${esc(l)}`;
+      b.insertBefore(d,b.lastElementChild);
+    },t);
+  });
+  setTimeout(done,t+900);
+})();
+
+/* tree */
+function renderTree(){
+  const groups={}, root=[];
+  Object.keys(FILES).forEach(k=>{const p=k.split("/");p.length>1?(groups[p[0]]=groups[p[0]]||[]).push(k):root.push(k)});
+  let h="";
+  Object.keys(groups).forEach(g=>{
+    h+=`<div class="node folder"><span class="ic">▾</span>${g}/</div>`;
+    groups[g].forEach(k=>h+=nodeHTML(k,true));
+  });
+  root.forEach(k=>h+=nodeHTML(k,false));
+  $("#tree").innerHTML=h;
+}
+function nodeHTML(k,child){
+  const f=FILES[k];
+  return `<button class="node ${child?"child":""} ${k===active?"on":""}" data-f="${k}"><span class="ic" style="color:${f.color}">${f.icon}</span>${esc(k.split("/").pop())}</button>`;
+}
+$("#tree").addEventListener("click",e=>{const n=e.target.closest("[data-f]");if(n){openFile(n.dataset.f);drawer(false)}});
+
+/* tabs */
+function renderTabs(){
+  $("#tabs").innerHTML=open.map(k=>{const f=FILES[k];
+    return `<div class="tab ${k===active?"on":""}" data-f="${k}"><span style="color:${f.color}">${f.icon}</span>${esc(k.split("/").pop())}<button class="x" data-x="${k}" aria-label="Sekmeyi kapat">×</button></div>`}).join("");
+}
+$("#tabs").addEventListener("click",e=>{
+  const x=e.target.closest("[data-x]");
+  if(x){closeFile(x.dataset.x);return}
+  const t=e.target.closest("[data-f]");if(t)openFile(t.dataset.f);
+});
+function openFile(k){if(!Object.hasOwn(FILES,k))return false;if(!open.includes(k))open.push(k);active=k;render();$("#view").scrollTop=0;return true}
+function closeFile(k){open=open.filter(o=>o!==k);if(!open.length)open=["README.md"];if(active===k)active=open[open.length-1];render()}
+
+/* skorlar */
+async function fetchScores(){
+  const res=await fetch(SCORE_API);
+  if(!res.ok)throw new Error(res.status);
+  return res.json();
+}
+async function showScores(){
+  let html;
+  try{
+    const list=await fetchScores();
+    html=list.length
+      ?"["+list.map((s,i)=>`<br>&nbsp;&nbsp;{ <span class="k">"sira"</span>: <span class="n">${i+1}</span>, <span class="k">"isim"</span>: <span class="s">"${esc(s.name)}"</span>, <span class="k">"skor"</span>: <span class="n">${Number(s.score)}</span> }`).join(",")+"<br>]"
+      :"[] <span class='sub'>// henüz skor yok</span>";
+  }catch(e){
+    html="<span style='color:var(--terra)'>// skor sunucusuna ulaşılamadı</span>";
+  }
+  const el=$("#scores");
+  if(el)el.innerHTML=html;
+}
+
+/* views */
+function view(k){
+  const f=FILES[k], crumb=`<div class="crumb">~ / <b>${esc(k)}</b></div>`;
+  if(f.type==="home"){
+    const items=[["hakkimda.md","Hakkımda"],["apps/giresun-altin.app","Uygulamalar"],["yetenekler.ts","Yetenekler"],["oyun/gok-tasi.game","Mini oyun"],["iletisim.json","İletişim"]];
+    return `<div class="home"><img class="logo" src="../favicon-180.png" alt="Karaca Studios geyik logosu"><h2>KARACA STUDIOS</h2><div class="role">Mobile · Backend · Robotics</div>
+      <code><span style="color:var(--terra)">const</span> <span style="color:var(--blue)">mode</span> = <span style="color:var(--green)">"build"</span>;</code>
+      <div class="menu">${items.map(([f,t])=>`<button class="card" data-open="${f}"><span class="ic" style="color:${FILES[f].color}">${FILES[f].icon}</span><b>${t}</b></button>`).join("")}</div>
+      <p class="sub" style="margin-top:26px;font-size:12.5px">ipucu: dosyalardan gez · aşağıda terminal → <span style="color:var(--green)">help</span></p></div>`;
+  }
+  let h=crumb+`<h1 class="c"><span>//</span>${esc(f.title)}</h1>`;
+  if(f.type==="md") h+=`<div class="sub">${esc(f.sub)}</div>`+f.body.map(p=>`<p class="body">${esc(p)}</p>`).join("");
+  if(f.type==="contact") h+=`<div class="sub">${esc(f.sub)}</div><div class="brace">{</div>`+
+    f.links.map(l=>`<a class="card" href="${l.href}" ${l.same?"":'target="_blank" rel="noopener"'}><span class="ic" style="color:var(--gold)">${l.ic}</span><div><b>${esc(l.name)}</b><small>${esc(l.val)}</small></div></a>`).join("")+`<div class="brace">}</div>`;
+  if(f.type==="skills") h+=`<div class="kv"><span class="k">export const</span> skills = {<br>`+
+    Object.entries(f.groups).map(([g,a])=>`&nbsp;&nbsp;${g}: [${a.map(s=>`<span class="s">"${esc(s)}"</span>`).join(", ")}],`).join("<br>")+`<br>}</div>`;
+  if(f.type==="scores") h+=`<div class="sub">Gök Taşı Avcısı — en yüksek 10 skor, sunucudan canlı.</div><div class="kv" id="scores">yükleniyor...</div>`;
+  if(f.type==="app"){
+    h+=`<div class="status"><i style="background:${f.status[1]}"></i>${esc(f.status[0])}</div><p class="body">${esc(f.desc)}</p>
+      <div class="chips">${f.stack.map(s=>`<span class="chip">${esc(s)}</span>`).join("")}</div>`;
+    if(f.link) h+=`<a class="card" href="${f.link}" target="_blank" rel="noopener"><span class="ic" style="color:var(--green)">↗</span><div><b>Aç</b><small>mağaza / site</small></div></a>`;
+  }
+  return h;
+}
+$("#view").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b)openFile(b.dataset.open)});
+
+function render(){
+  renderTree();renderTabs();$("#view").innerHTML=view(active);$("#sfile").textContent=active.split("/").pop();
+  if(FILES[active].type==="scores")showScores();
+}
+
+/* drawer */
+function drawer(on){$("#explorer").classList.toggle("open",on);$("#scrim").classList.toggle("on",on)}
+$("#burger").onclick=()=>drawer(!$("#explorer").classList.contains("open"));
+$("#scrim").onclick=()=>drawer(false);
+
+/* panel */
+const panel=$("#panel");
+$("#ptoggle").onclick=()=>panel.classList.toggle("open");
+document.querySelectorAll("#ptabs [data-p]").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("#ptabs [data-p]").forEach(x=>x.classList.toggle("on",x===b));
+  document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("on",p.id===b.dataset.p));
+  panel.classList.add("open");
+});
+const w=PROBLEMS.filter(p=>p[0]==="w").length;
+$("#pcount").textContent=PROBLEMS.length;
+$("#prob").innerHTML=`<div class="sum"><span style="color:var(--gold)">⚠ ${w} Uyarı</span><span style="color:var(--blue)">ⓘ ${PROBLEMS.length-w} Bilgi</span><span style="color:var(--green)">✓ 0 Hata</span></div>`+
+  PROBLEMS.map(([t,m])=>`<div class="prob"><span class="${t}">${t==="w"?"⚠":"ⓘ"}</span><span>${esc(m)}</span></div>`).join("");
+$("#out").innerHTML=["[build] karacastudios.com derlendi (0 hata, 2 kahve)","[deploy] git push → GitHub Pages ✓","[pm2] gold-api       online","[pm2] yazarkasa-api  online","[pm2] xaura          online"].map(l=>`<div class="ln">${esc(l)}</div>`).join("");
+
+/* terminal */
+const tlog=$("#tlog");
+function out(s,c){const d=document.createElement("div");d.className="ln";if(c)d.style.color=c;d.textContent=s;tlog.appendChild(d);$("#pbody").scrollTop=1e9}
+["> Geliştirici modu açıldı.","> Komutlar için \"help\" yaz."].forEach(l=>out(l));
+const CMDS={
+  help:()=>out("ls · open <dosya> · whoami · ping prod · skor · oyna · tars · clear · exit"),
+  ls:()=>out(Object.keys(FILES).join("\n")),
+  whoami:()=>out("onur — Karaca Studios kurucusu, mühendis adayı, robot meraklısı"),
+  "ping prod":async()=>{
+    out("PING "+location.host+" ...");
+    const t=performance.now();
+    try{
+      await fetch("../favicon.ico",{cache:"no-store"});
+      out("yanıt: süre="+Math.round(performance.now()-t)+"ms — sunucu ayakta, geliştirici de");
+    }catch(e){out("yanıt yok","var(--terra)")}
+  },
+  skor:async()=>{
+    try{
+      const list=await fetchScores();
+      out(list.slice(0,5).map((s,i)=>`${i+1}. ${s.name} — ${s.score}`).join("\n")||"henüz skor yok");
+    }catch(e){out("skor sunucusuna ulaşılamadı","var(--terra)")}
+  },
+  oyna:()=>{out("Gemi hazırlanıyor...");setTimeout(()=>location.href="../oyun/",600)},
+  tars:()=>out("TARS: \"Dürüstlük ayarım %90. Mizahım %75. Bu siteyi beğendin, değil mi?\"","var(--blue)"),
+  clear:()=>{tlog.innerHTML=""},
+  exit:()=>{out("Normal siteye dönülüyor...");setTimeout(()=>location.href="../",600)},
+};
+$("#cmd").addEventListener("keydown",e=>{
+  if(e.key!=="Enter")return;
+  const v=e.target.value.trim(); e.target.value=""; if(!v)return;
+  out("karaca:~$ "+v,"var(--txt)");
+  const low=v.toLowerCase();
+  if(Object.hasOwn(CMDS,low))return CMDS[low]();
+  if(low.startsWith("open ")||low.startsWith("cat ")){
+    const q=low.split(" ").slice(1).join(" ");
+    const k=Object.keys(FILES).find(f=>f.toLowerCase()===q||f.toLowerCase().endsWith("/"+q)||f.toLowerCase().startsWith(q)||f.split("/").pop().toLowerCase().startsWith(q));
+    return k&&openFile(k)?out("→ "+k+" açıldı"):out("dosya bulunamadı: "+q,"var(--terra)");
+  }
+  if(low.startsWith("sudo"))return out("Bu olay rapor edilecek. (Kime? Bilmiyoruz.)","var(--gold)");
+  out("komut bulunamadı: "+v+" — \"help\" dene","var(--terra)");
+});
+
+render();
+</script>
+<!-- Cloudflare Web Analytics -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8e5b67fed7614deb865f41538846887f"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>
