@@ -183,6 +183,8 @@ const FILES = {
     rules:[["Sahada denenmeden bitmiş sayılmaz.","YazarkasaPro gerçek bir markette test edildi."],
            ["İnternet kesilebilir.","İş yine de yürümeli."],
            ["Veri sahibinde kalmalı.","WANKEL bu yüzden buluta bağlanmıyor."]]},
+  "uygulamalar.md": {icon:"▦", color:"var(--gold)", type:"list", title:"Uygulamalar",
+    sub:"Yayında olanlar, yolda olanlar ve henüz anlatamadığım bir tane."},
   "yetenekler.ts": {icon:"⚡", color:"var(--gold)", type:"skills", title:"Yetenekler",
     groups:{mobil:["iOS","Android","Abonelik / IAP"],backend:["NestJS","FastAPI","WebSocket","Node.js"],altyapi:["Ubuntu VPS","pm2","nginx","Cloudflare"],donanim:["ESP32","Arduino","Robotik"]}},
   "iletisim.json": {icon:"✉", color:"var(--green)", type:"contact", title:"İletişim",
@@ -374,13 +376,16 @@ function view(k){
     <div class="conbody"><div id="conlog" aria-hidden="true"></div>
     <div class="stamp" id="stamp"><b>ERİŞİM KISITLI</b><small>yakında<span class="cur">_</span></small></div></div></div>`;
   if(f.type==="home"){
-    const items=[["hakkimda.md","Hakkımda"],["apps/giresun-altin.app","Uygulamalar"],["yetenekler.ts","Yetenekler"],["oyun/gok-tasi.game","Mini oyun"],["iletisim.json","İletişim"]];
+    const items=[["hakkimda.md","Hakkımda"],["uygulamalar.md","Uygulamalar"],["yetenekler.ts","Yetenekler"],["oyun/gok-tasi.game","Mini oyun"],["iletisim.json","İletişim"]];
     return `<div class="home"><img class="logo" src="../favicon-180.png" alt="Karaca Studios geyik logosu"><h2>KARACA STUDIOS</h2><div class="role">Mobile · Backend · Robotics</div>
       <code><span style="color:var(--terra)">const</span> <span style="color:var(--blue)">mode</span> = <span style="color:var(--green)">"build"</span>;</code>
       <div class="menu">${items.map(([f,t])=>`<button class="card" data-open="${f}"><span class="ic" style="color:${FILES[f].color}">${FILES[f].icon}</span><b>${t}</b></button>`).join("")}</div>
       <p class="sub" style="margin-top:26px;font-size:12.5px">ipucu: dosyalardan gez · aşağıda terminal → <span style="color:var(--green)">help</span></p></div>`;
   }
   let h=crumb+`<h1 class="c"><span>//</span>${esc(f.title)}</h1>`;
+  if(f.type==="list") h+=`<div class="sub">${esc(f.sub)}</div>`+
+    Object.entries(FILES).filter(([key])=>key.startsWith("apps/")).map(([key,a])=>
+      `<button class="card row" data-open="${key}"><span class="ic" style="color:${a.color}">${a.icon}</span><div><b>${esc(a.title)}</b><span class="desc">${esc(a.status?a.status[0]:"Erişim kısıtlı")}</span></div></button>`).join("");
   if(f.type==="about") h+=`<div class="sub">${esc(f.sub)}</div>`+f.body.map(p=>`<p class="body">${esc(p)}</p>`).join("")+
     `<h2 class="md">Şu an masada</h2>`+
     f.now.map(([key,name,text])=>`<button class="card row" data-open="${key}"><span class="ic" style="color:${FILES[key].color}">${FILES[key].icon}</span><div><b>${esc(name)}</b><span class="desc">${esc(text)}</span></div></button>`).join("")+
