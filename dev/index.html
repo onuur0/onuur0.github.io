@@ -13,6 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=JetBrains+Mono:ital,wght@0,400;0,600;0,800;1,400&display=swap" rel="stylesheet">
 <style>
 :root{
+  color-scheme:dark;
   --bg:#1c1a17;--bg2:#23201c;--bg3:#141210;--line:#35302a;--txt:#e6e0d4;--dim:#8a8274;--hover:#2c2823;
   --gold:#c5a059;--cream:#f4f1ea;--terra:#c86a4b;--green:#9cb37a;--blue:#8fa7bf;
   --font:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
@@ -74,6 +75,21 @@ p.body{line-height:1.75;margin-bottom:14px;color:#c9c1b1}
 .kv{line-height:2;font-size:13.5px;overflow-wrap:anywhere}.kv .k{color:var(--terra)}.kv .s{color:var(--green)}.kv .n{color:var(--gold)}
 .status{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:4px 10px;border-radius:6px;background:var(--hover);margin-bottom:18px}
 .status i{width:7px;height:7px;border-radius:50%}
+
+/* gizli proje konsolu */
+.con{height:100%;min-height:280px;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0b0a08}
+.conbar{flex:none;display:flex;align-items:center;gap:7px;padding:9px 12px;background:var(--bg3);border-bottom:1px solid var(--line);font-size:11.5px;color:var(--dim)}
+.conbar i{width:10px;height:10px;border-radius:50%;background:var(--line)}.conbar i:first-child{background:var(--terra)}
+.conbar span{margin-left:8px}
+.conbody{flex:1;position:relative;min-height:0}
+#conlog{position:absolute;inset:0;padding:12px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;font-size:12px;line-height:1.7;color:#b9ae99}
+#conlog div{flex:none;white-space:pre;overflow:hidden}
+#conlog .ok{color:var(--green)}#conlog .dim{color:#6f675a}#conlog .gold{color:var(--gold)}#conlog .blue{color:var(--blue)}#conlog .warn{color:var(--terra)}
+.stamp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max-content;max-width:90%;text-align:center;padding:18px 26px;z-index:1;background:#0b0a08;border:1px solid var(--gold);border-radius:8px;box-shadow:0 0 40px #c5a05933;opacity:0;pointer-events:none;transition:opacity 1s}
+.stamp.on{opacity:1}
+.stamp b{display:block;font-family:var(--title);font-size:18px;letter-spacing:.2em;color:var(--gold);margin-bottom:6px}
+.stamp small{color:var(--dim);font-size:12px}
+.cur{animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
 
 /* home */
 .home{display:flex;flex-direction:column;align-items:center;text-align:center;margin:0 auto;padding-top:8px}
@@ -164,9 +180,7 @@ const FILES = {
   "apps/yazarkasa-pro.ts": {icon:"▤", color:"var(--blue)", type:"app", title:"YazarkasaPro",
     status:["Google Play'de yakında","var(--gold)"], desc:"Telefonu yazarkasaya çeviren uygulama: barkodlu satış, veresiye defteri ve stok takibi. İnternet kesilse de çalışır. Gerçek bir markette test edildi.",
     stack:["Android","NestJS","Barkod","Offline-first"], link:"../yazarkasapro/"},
-  "apps/giresun-su.app": {icon:"≈", color:"var(--blue)", type:"app", title:"Giresun Su Cepte",
-    status:DEV, desc:"NFC özellikli su kartlarına bakiye yükleme ve işlem geçmişi takibi.",
-    stack:["Mobil","NFC"]},
+  "apps/giresun-su.app": {icon:"≈", color:"var(--blue)", type:"classified", title:"Giresun Su Cepte"},
   "apps/erzurum-yoresel.web": {icon:"❖", color:"var(--terra)", type:"app", title:"Erzurum Yöresel",
     status:LIVE, desc:"Erzurum'un yöresel lezzetlerini Türkiye'ye ulaştıran e-ticaret platformu.",
     stack:["Web","E-ticaret"], link:"https://erzurumyoreselurunler.com.tr"},
@@ -289,9 +303,51 @@ async function showScores(){
   if(el)el.innerHTML=html;
 }
 
+/* gizli proje konsolu: tamamen dekoratif, rastgele üretilen satırlar */
+let conTimers=[], conLoop=0;
+function stopConsole(){conTimers.forEach(clearTimeout);clearTimeout(conLoop);conTimers=[]}
+const rnd=n=>Math.floor(Math.random()*n), pick=a=>a[rnd(a.length)];
+const hex=n=>Array.from({length:n},()=>"0123456789abcdef"[rnd(16)]).join("");
+const blk=n=>Array.from({length:n},()=>pick("█▓▒")).join("");
+function conLine(){
+  const makers=[
+    ()=>["0x"+hex(4)+"  "+Array.from({length:8},()=>hex(2)).join(" ")+"  |"+blk(6)+"|","dim"],
+    ()=>["[ OK ] modül "+blk(4+rnd(5))+" bağlandı","ok"],
+    ()=>["const "+blk(6)+" = await çekirdek.başlat({ mod: \"gizli\" });",""],
+    ()=>{const p=rnd(10)+1;return["[ .. ] derleniyor  "+"█".repeat(p)+"░".repeat(10-p)+"  "+p*10+"%","gold"]},
+    ()=>["imza: sha256:"+hex(24)+"…","dim"],
+    ()=>["// "+blk(8+rnd(18))+"  [sansürlendi]","dim"],
+    ()=>["if ("+blk(5)+".hazır()) { "+blk(7)+"++ }",""],
+    ()=>["katman_"+rnd(9)+" → "+pick(["şifreli","eşitlendi","mühürlendi","beklemede"]),"blue"],
+  ];
+  return pick(makers)();
+}
+function startConsole(){
+  const log=$("#conlog"), stamp=$("#stamp");
+  const add=(t,c)=>{const d=document.createElement("div");d.textContent=t;if(c)d.className=c;log.appendChild(d);while(log.childElementCount>60)log.firstChild.remove()};
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){
+    for(let i=0;i<30;i++)add(...conLine());
+    stamp.classList.add("on");return;
+  }
+  const later=(fn,ms)=>conTimers.push(setTimeout(fn,ms));
+  [["$ open giresun-su.app",""],["güvenli oturum açılıyor...","dim"],["kimlik doğrulanamadı","warn"],["yine de izliyorsun, peki.","gold"]]
+    .forEach(([t,c],i)=>later(()=>add(t,c),300+i*650));
+  let n=0;
+  const tick=()=>{
+    add(...conLine());
+    if(++n%45===0)add("> ERİŞİM REDDEDİLDİ — henüz zamanı değil.","warn");
+    conLoop=setTimeout(tick,40+rnd(140));
+  };
+  later(tick,3000);
+  later(()=>stamp.classList.add("on"),7000);
+}
+
 /* views */
 function view(k){
   const f=FILES[k], crumb=`<div class="crumb">~ / <b>${esc(k)}</b></div>`;
+  if(f.type==="classified") return `<div class="con"><div class="conbar"><i></i><i></i><i></i><span>root@██████ — şifreli oturum</span></div>
+    <div class="conbody"><div id="conlog" aria-hidden="true"></div>
+    <div class="stamp" id="stamp"><b>ERİŞİM KISITLI</b><small>yakında<span class="cur">_</span></small></div></div></div>`;
   if(f.type==="home"){
     const items=[["hakkimda.md","Hakkımda"],["apps/giresun-altin.app","Uygulamalar"],["yetenekler.ts","Yetenekler"],["oyun/gok-tasi.game","Mini oyun"],["iletisim.json","İletişim"]];
     return `<div class="home"><img class="logo" src="../favicon-180.png" alt="Karaca Studios geyik logosu"><h2>KARACA STUDIOS</h2><div class="role">Mobile · Backend · Robotics</div>
@@ -316,8 +372,10 @@ function view(k){
 $("#view").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b)openFile(b.dataset.open)});
 
 function render(){
+  stopConsole();
   renderTree();renderTabs();$("#view").innerHTML=view(active);$("#sfile").textContent=active.split("/").pop();
   if(FILES[active].type==="scores")showScores();
+  if(FILES[active].type==="classified")startConsole();
 }
 
 /* drawer */
@@ -343,6 +401,7 @@ $("#out").innerHTML=["[build] karacastudios.com derlendi (0 hata, 2 kahve)","[de
 const tlog=$("#tlog");
 function out(s,c){const d=document.createElement("div");d.className="ln";if(c)d.style.color=c;d.textContent=s;tlog.appendChild(d);$("#pbody").scrollTop=1e9}
 ["> Geliştirici modu açıldı.","> Komutlar için \"help\" yaz."].forEach(l=>out(l));
+out("> TARS: mizah ayarı %75'ten %50'ye ayarlandı.","var(--blue)");
 const CMDS={
   help:()=>out("ls · open <dosya> · whoami · ping prod · skor · oyna · tars · clear · exit"),
   ls:()=>out(Object.keys(FILES).join("\n")),
@@ -362,7 +421,7 @@ const CMDS={
     }catch(e){out("skor sunucusuna ulaşılamadı","var(--terra)")}
   },
   oyna:()=>{out("Gemi hazırlanıyor...");setTimeout(()=>location.href="../oyun/",600)},
-  tars:()=>out("TARS: \"Dürüstlük ayarım %90. Mizahım %75. Bu siteyi beğendin, değil mi?\"","var(--blue)"),
+  tars:()=>out("TARS: \"Dürüstlük ayarım %90. Mizahım %50. Bu siteyi beğendin, değil mi?\"","var(--blue)"),
   clear:()=>{tlog.innerHTML=""},
   exit:()=>{out("Normal siteye dönülüyor...");setTimeout(()=>location.href="../",600)},
 };
