@@ -76,6 +76,12 @@ p.body{line-height:1.75;margin-bottom:14px;color:#c9c1b1}
 .status{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:4px 10px;border-radius:6px;background:var(--hover);margin-bottom:18px}
 .status i{width:7px;height:7px;border-radius:50%}
 
+/* hakkımda */
+h2.md{font-size:15px;font-weight:600;color:var(--gold);margin:28px 0 12px}h2.md::before{content:"## ";color:var(--dim)}
+.card.row{width:100%;text-align:left;align-items:flex-start}
+.card .desc{display:block;font-size:13px;line-height:1.6;color:#a89f8f}
+.rules{padding-left:22px;color:#c9c1b1;line-height:1.7}.rules li{margin-bottom:10px}.rules li::marker{color:var(--gold)}.rules b{color:var(--cream);display:block}
+
 /* gizli proje konsolu */
 .con{height:100%;min-height:280px;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0b0a08}
 .conbar{flex:none;display:flex;align-items:center;gap:7px;padding:9px 12px;background:var(--bg3);border-bottom:1px solid var(--line);font-size:11.5px;color:var(--dim)}
@@ -159,11 +165,18 @@ const SCORE_API = "https://oyun-api.karacastudios.com/api/meteor-scores/top";
 const LIVE = ["Yayında","var(--green)"], DEV = ["Geliştiriliyor","var(--gold)"], LAB = ["Lab","var(--blue)"];
 const FILES = {
   "README.md": {icon:"ⓘ", color:"var(--gold)", type:"home"},
-  "hakkimda.md": {icon:"◉", color:"var(--blue)", type:"md", title:"Hakkımda",
-    sub:"Yazılım, donanım ve robotik.",
-    body:["Ben Onur. Karaca Studios'u kurdum; mobil uygulamalar, web servisleri ve kendi sunucumda çalışan backend'ler geliştiriyorum.",
-          "Bilgisayar mühendisliği okuyorum. Boş kalan zamanda robot yapıyorum (bkz. lab/tars).",
-          "Fikri alıp mağazaya kadar götürmeyi seviyorum: tasarım, kod, sunucu, yayın — hepsi tek elden."]},
+  "hakkimda.md": {icon:"◉", color:"var(--blue)", type:"about", title:"Onur Karaca",
+    sub:"Karaca Studios'un kurucusu · Giresun · yazılım, donanım ve robotik",
+    body:["Fikri alıp mağazaya kadar götürmeyi seviyorum. Tasarımı, kodu, sunucuyu ve yayını tek elden yürütüyorum; bir şey bozulursa kimi arayacağım belli.",
+          "Bilgisayar mühendisliği okuyorum. Mobil uygulamalar, web servisleri ve kendi sunucumda çalışan backend'ler geliştiriyorum. Boş kalan zamanda robot yapıyorum."],
+    now:[["apps/yazarkasa-pro.ts","YazarkasaPro","Bakkalın telefonunu yazarkasaya çeviriyorum. Sırada Google Play."],
+         ["apps/yerel-altin.app","Yerel Altın","Yayında. Altın fiyatları canlı akıyor."],
+         ["lab/tars.ino","TARS","Aşama aşama inşa edilen robot."],
+         ["lab/wankel.py","WANKEL","Tamamen yerelde çalışan yapay zekâ asistanı."],
+         ["apps/giresun-su.app","██████","Bunu henüz anlatamam."]],
+    rules:[["Sahada denenmeden bitmiş sayılmaz.","YazarkasaPro gerçek bir markette test edildi."],
+           ["İnternet kesilebilir.","İş yine de yürümeli."],
+           ["Veri sahibinde kalmalı.","WANKEL bu yüzden buluta bağlanmıyor."]]},
   "yetenekler.ts": {icon:"⚡", color:"var(--gold)", type:"skills", title:"Yetenekler",
     groups:{mobil:["iOS","Android","Abonelik / IAP"],backend:["NestJS","FastAPI","WebSocket","Node.js"],altyapi:["Ubuntu VPS","pm2","nginx","Cloudflare"],donanim:["ESP32","Arduino","Robotik"]}},
   "iletisim.json": {icon:"✉", color:"var(--green)", type:"contact", title:"İletişim",
@@ -356,7 +369,13 @@ function view(k){
       <p class="sub" style="margin-top:26px;font-size:12.5px">ipucu: dosyalardan gez · aşağıda terminal → <span style="color:var(--green)">help</span></p></div>`;
   }
   let h=crumb+`<h1 class="c"><span>//</span>${esc(f.title)}</h1>`;
-  if(f.type==="md") h+=`<div class="sub">${esc(f.sub)}</div>`+f.body.map(p=>`<p class="body">${esc(p)}</p>`).join("");
+  if(f.type==="about") h+=`<div class="sub">${esc(f.sub)}</div>`+f.body.map(p=>`<p class="body">${esc(p)}</p>`).join("")+
+    `<h2 class="md">Şu an masada</h2>`+
+    f.now.map(([key,name,text])=>`<button class="card row" data-open="${key}"><span class="ic" style="color:${FILES[key].color}">${FILES[key].icon}</span><div><b>${esc(name)}</b><span class="desc">${esc(text)}</span></div></button>`).join("")+
+    `<h2 class="md">Nasıl çalışırım</h2><ol class="rules">`+
+    f.rules.map(([t,d])=>`<li><b>${esc(t)}</b> ${esc(d)}</li>`).join("")+`</ol>`+
+    `<p class="body" style="margin-top:18px">Logodaki geyik tesadüf değil: soyadım Karaca.</p>`+
+    `<button class="card row" data-open="iletisim.json"><span class="ic" style="color:var(--green)">✉</span><div><b>Bir fikrin mi var?</b><span class="desc">Yaz, konuşalım.</span></div></button>`;
   if(f.type==="contact") h+=`<div class="sub">${esc(f.sub)}</div><div class="brace">{</div>`+
     f.links.map(l=>`<a class="card" href="${l.href}" ${l.same?"":'target="_blank" rel="noopener"'}><span class="ic" style="color:var(--gold)">${l.ic}</span><div><b>${esc(l.name)}</b><small>${esc(l.val)}</small></div></a>`).join("")+`<div class="brace">}</div>`;
   if(f.type==="skills") h+=`<div class="kv"><span class="k">export const</span> skills = {<br>`+
