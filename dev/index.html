@@ -82,6 +82,12 @@ h2.md{font-size:15px;font-weight:600;color:var(--gold);margin:28px 0 12px}h2.md:
 .card .desc{display:block;font-size:13px;line-height:1.6;color:#a89f8f}
 .rules{padding-left:22px;color:#c9c1b1;line-height:1.7}.rules li{margin-bottom:10px}.rules li::marker{color:var(--gold)}.rules b{color:var(--cream);display:block}
 
+.man{position:relative;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px;background:#0b0a08;padding:14px 16px 6px;margin-bottom:18px;overflow:hidden}
+.man img{position:absolute;right:-8px;top:6px;width:104px;height:104px;opacity:.22;pointer-events:none}
+.manhead{color:var(--green);font-size:13px;margin-bottom:14px}
+.man h5{font-size:11.5px;letter-spacing:.1em;color:var(--cream);margin-bottom:3px}
+.man p{position:relative;font-size:13px;line-height:1.7;color:#b9ae99;margin:0 0 12px 18px}
+
 /* gizli proje konsolu */
 .con{height:100%;min-height:280px;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0b0a08}
 .conbar{flex:none;display:flex;align-items:center;gap:7px;padding:9px 12px;background:var(--bg3);border-bottom:1px solid var(--line);font-size:11.5px;color:var(--dim)}
@@ -239,6 +245,12 @@ const PROBLEMS = [
   ["i","Bilgi: WANKEL hâlâ eğitimde, sabırlı olun."],
   ["i","Bilgi: Geyik logosu yerinde. Karaca = karaca."],
 ];
+const MAN = [
+  ["AD","karaca — küçük, çevik bir geyik. Ayrıca bu sitenin geliştiricisinin soyadı."],
+  ["DAVRANIŞ","Alacakaranlıkta aktiftir. Sessizce çalışır. Beklenmedik bir şey görünce bir an donar, sonra koşar. (Hata loglarında da aynısı gözlenmiştir.)"],
+  ["AYIRT ETME","Boynuzlu olan logoda duruyor. Klavyeli olan Onur."],
+  ["BİLİNEN SORUNLAR","İkisi de gece yarısı farlara, pardon, ekrana kilitlenebiliyor."],
+];
 /* ======================================= */
 
 const $=s=>document.querySelector(s);
@@ -374,7 +386,9 @@ function view(k){
     f.now.map(([key,name,text])=>`<button class="card row" data-open="${key}"><span class="ic" style="color:${FILES[key].color}">${FILES[key].icon}</span><div><b>${esc(name)}</b><span class="desc">${esc(text)}</span></div></button>`).join("")+
     `<h2 class="md">Nasıl çalışırım</h2><ol class="rules">`+
     f.rules.map(([t,d])=>`<li><b>${esc(t)}</b> ${esc(d)}</li>`).join("")+`</ol>`+
-    `<p class="body" style="margin-top:18px">Logodaki geyik tesadüf değil: soyadım Karaca.</p>`+
+    `<h2 class="md">Logodaki geyik</h2><div class="man"><div class="manhead">$ man karaca</div>`+
+    `<img src="../favicon-180.png" alt="Geyik logosu">`+
+    MAN.map(([t,d])=>`<h5>${esc(t)}</h5><p>${esc(d)}</p>`).join("")+`</div>`+
     `<button class="card row" data-open="iletisim.json"><span class="ic" style="color:var(--green)">✉</span><div><b>Bir fikrin mi var?</b><span class="desc">Yaz, konuşalım.</span></div></button>`;
   if(f.type==="contact") h+=`<div class="sub">${esc(f.sub)}</div><div class="brace">{</div>`+
     f.links.map(l=>`<a class="card" href="${l.href}" ${l.same?"":'target="_blank" rel="noopener"'}><span class="ic" style="color:var(--gold)">${l.ic}</span><div><b>${esc(l.name)}</b><small>${esc(l.val)}</small></div></a>`).join("")+`<div class="brace">}</div>`;
@@ -440,6 +454,7 @@ const CMDS={
     }catch(e){out("skor sunucusuna ulaşılamadı","var(--terra)")}
   },
   oyna:()=>{out("Gemi hazırlanıyor...");setTimeout(()=>location.href="../oyun/",600)},
+  "man karaca":()=>out(MAN.map(([t,d])=>t+"\n    "+d).join("\n")),
   tars:()=>out("TARS: \"Dürüstlük ayarım %90. Mizahım %50. Bu siteyi beğendin, değil mi?\"","var(--blue)"),
   clear:()=>{tlog.innerHTML=""},
   exit:()=>{out("Normal siteye dönülüyor...");setTimeout(()=>location.href="../",600)},
