@@ -22,7 +22,7 @@ Kısa özet (English): YazarkasaPro is an Android point-of-sale and customer-cre
 
 ## Önemli bilgiler
 
-- Platform: Android (Google Play'de yakında).
+- Platform: Android. [Google Play'den indir](https://play.google.com/store/apps/details?id=com.yazarkasapro.app)
 - Deneme: 30 gün ücretsiz, kart bilgisi istenmez. Fiyat için iletişime geçilir.
 - Mali onaylı yazarkasa (ÖKC) yerine geçmez. Satış, stok ve veresiye takibini kolaylaştırır; yasal fiş ya da fatura yükümlülüğü olan işletmeler bunu ayrıca yerine getirmelidir.
 - Veriler işletmeye aittir, işletme bazında izole saklanır, reklam ya da üçüncü taraf takibi yoktur. Hesap ve tüm veriler uygulamadan kalıcı olarak silinebilir.

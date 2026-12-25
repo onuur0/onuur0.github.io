@@ -4,7 +4,7 @@
 
 ## Projeler
 
-- [YazarkasaPro](https://karacastudios.com/yazarkasapro/): Bakkal ve küçük marketler için telefondan yazarkasa gibi satış, veresiye defteri ve stok takibi uygulaması. Yazarkasa cihazı gerektirmez, internet kesilse de çalışır. Ayrıntılı özet: [llms.txt](https://karacastudios.com/yazarkasapro/llms.txt)
+- [YazarkasaPro](https://karacastudios.com/yazarkasapro/): Bakkal ve küçük marketler için telefondan yazarkasa gibi satış, veresiye defteri ve stok takibi uygulaması. Yazarkasa cihazı gerektirmez, internet kesilse de çalışır. [Google Play'den indir](https://play.google.com/store/apps/details?id=com.yazarkasapro.app). Ayrıntılı özet: [llms.txt](https://karacastudios.com/yazarkasapro/llms.txt)
 - Giresun Altın ve Yerel Altın: Güncel altın fiyatlarını takip eden mobil uygulamalar (Google Play).
 - Xaura Asistan: Xaura Global için yapay zeka destekli ürün asistanı demosu.
 
